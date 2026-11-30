@@ -11,5 +11,22 @@
    "y": 65
   }
  },
- "dias": {}
+ "dias": {
+  "1": {
+   "tipo": "juego",
+   "titulo": "Empieza diciembre",
+   "texto": "Bienvenido a nuestro calendario. Cada día de diciembre se abre un sobre nuevo, y solo ese día: nada de adelantarse.\n\nAdentro hay fotos, canciones, recuerdos, audios, cupones y algunos jueguitos que programé para ti. Este corazón lo dibuja una ecuación; lo que siento no cabe en ninguna.",
+   "carta": false,
+   "juego": "corazon",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": []
+  }
+ }
 }
