@@ -179,6 +179,16 @@ audio{width:100%;margin:4px 0 14px}
 [data-paleta=menta]{--bg:light-dark(#effaf6,#071c16);--ink:light-dark(#10372d,#e5f7f0);--soft:light-dark(#4e776b,#94c4b4);--card:light-dark(#f9fdfb,#0e2a22);--env:light-dark(#d3efe5,#15392e);--env2:light-dark(#ade0ce,#1d4a3c);--line:light-dark(#c8e9dd,#1d4438);--field:light-dark(#fff,#0b231c);--wine:#0f7a5c;--rose:#ff6f61;--gold:#e0a93b}
 [data-paleta=atardecer]{--bg:light-dark(#fff3ea,#21100a);--ink:light-dark(#4a1e0c,#fdeee4);--soft:light-dark(#8a5a44,#d9ab92);--card:light-dark(#fffaf6,#2e1710);--env:light-dark(#fbdcc8,#3f2015);--env2:light-dark(#f6bf9e,#55301f);--line:light-dark(#f3d2bd,#4b2a1b);--field:light-dark(#fff,#271309);--wine:#c2410c;--rose:#db2777;--gold:#e7a531}
 [data-paleta=medianoche]{color-scheme:dark;--bg:#0e0b14;--ink:#f3ecdf;--soft:#b9ac98;--card:#1a1522;--env:#262033;--env2:#342b45;--line:#2f2840;--field:#15111c;--wine:#8a6a2e;--rose:#e8577e;--gold:#e2b65c}
+[data-paleta=nenufar]{--bg:light-dark(#f7f4d5,#0a3323);--ink:light-dark(#0a3323,#f7f4d5);--soft:light-dark(#4f6b4a,#b9c79a);--card:light-dark(#fbf9e8,#0e3d2b);--env:light-dark(#e6e8c3,#124535);--env2:light-dark(#c8d3a0,#1a5a45);--line:light-dark(#dfe2b8,#1b4b3a);--field:light-dark(#fffef5,#082b1d);--wine:#105666;--rose:#d3968c;--gold:#839958}
+[data-paleta=cerezo]{--bg:light-dark(#fdf0f3,#241016);--ink:light-dark(#4a2230,#fbe8ee);--soft:light-dark(#8c5b68,#d3a2b1);--card:light-dark(#fff8fa,#321820);--env:light-dark(#f7d9e1,#47212d);--env2:light-dark(#efbccb,#5c2b3b);--line:light-dark(#f1d0d9,#4d2632);--field:light-dark(#fff,#1d0c11);--wine:#b5476b;--rose:#f08fae;--gold:#c9a27a}
+[data-paleta=cafe]{--bg:light-dark(#f6efe7,#1d1410);--ink:light-dark(#3b2a20,#f3e9df);--soft:light-dark(#7c6252,#c2a894);--card:light-dark(#fbf7f2,#2a1d16);--env:light-dark(#ead8c6,#3a2a20);--env2:light-dark(#dbc0a5,#4c372a);--line:light-dark(#e4d1bf,#3f2e24);--field:light-dark(#fff,#170f0b);--wine:#6f4e37;--rose:#c0785a;--gold:#c99a52}
+[data-paleta=pastel]{--bg:light-dark(#f3f6ff,#151829);--ink:light-dark(#2f3554,#eef1ff);--soft:light-dark(#6b7395,#a7afd6);--card:light-dark(#fbfcff,#1e2238);--env:light-dark(#dfe6fb,#283055);--env2:light-dark(#c9d3f5,#33406f);--line:light-dark(#d9e0f6,#2b3358);--field:light-dark(#fff,#101321);--wine:#6c7fd8;--rose:#f29bb6;--gold:#f2c46d}
+[data-paleta=estrellada]{color-scheme:dark;--bg:#0b1026;--ink:#eef0ff;--soft:#9aa3cf;--card:#141a38;--env:#1c2450;--env2:#263066;--line:#222a55;--field:#0a0e22;--wine:#2f3f8f;--rose:#f2c14e;--gold:#f2c14e}
+[data-paleta=pasion]{--bg:light-dark(#fff1f0,#200607);--ink:light-dark(#3d0a0a,#ffe9e7);--soft:light-dark(#8a4a46,#d9a09b);--card:light-dark(#fff8f7,#2e0b0c);--env:light-dark(#fbd5d2,#451113);--env2:light-dark(#f4aea8,#5e171a);--line:light-dark(#f6cbc7,#4a1416);--field:light-dark(#fff,#190405);--wine:#b3121d;--rose:#ff5a5f;--gold:#d4a640}
+[data-paleta=custom]{color-scheme:var(--cs,light)}
+.colores{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.colores label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:6px 10px;min-height:48px}
+.colores input{width:40px;height:34px;border:0;padding:0;background:none;cursor:pointer}
 .juego{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--wine) 55%,#000),#0b0508)}
 .juego.term{background:color-mix(in srgb,var(--wine) 18%,#080306)}
 .paletas{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:4px 0 14px}
@@ -283,8 +293,29 @@ const PALETAS = {
   vino: ['Vino y rosa', '#8e1b3f', '#e8577e', '#f4d6dd'], navidad: ['Navidad', '#1f6b3a', '#d6283b', '#dbe9dd'],
   oceano: ['Océano', '#1b5e9a', '#ff7a59', '#d5e6f3'], lavanda: ['Lavanda', '#5b3a9e', '#e05aa0', '#e3d9f5'],
   menta: ['Menta y coral', '#0f7a5c', '#ff6f61', '#d3efe5'], atardecer: ['Atardecer', '#c2410c', '#db2777', '#fbdcc8'],
-  medianoche: ['Medianoche', '#0e0b14', '#e2b65c', '#342b45']
+  medianoche: ['Medianoche', '#0e0b14', '#e2b65c', '#342b45'],
+  nenufar: ['Nenúfar', '#0a3323', '#d3968c', '#f7f4d5'], cerezo: ['Cerezo', '#b5476b', '#f08fae', '#f7d9e1'],
+  cafe: ['Café', '#6f4e37', '#c0785a', '#ead8c6'], pastel: ['Pastel', '#6c7fd8', '#f29bb6', '#dfe6fb'],
+  estrellada: ['Noche estrellada', '#0b1026', '#f2c14e', '#263066'], pasion: ['Pasión', '#b3121d', '#ff5a5f', '#fbd5d2'],
+  custom: ['Personalizada', 'conic-gradient(#e8577e,#f2c14e,#1db954,#1b5e9a,#e8577e)', '#fff', '#888']
 };
+const CUSTOM_DEF = {bg: '#f7f4d5', pri: '#105666', acc: '#d3968c', gold: '#839958'};
+const VARS = ['--bg', '--ink', '--soft', '--card', '--env', '--env2', '--line', '--field', '--wine', '--rose', '--gold', '--cs'];
+const hx = h => { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); const n = parseInt(h, 16); return /^[0-9a-f]{6}$/i.test(h) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : [0, 0, 0] };
+const mezcla = (a, b, t) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v * t + B[i] * (1 - t)).toString(16).padStart(2, '0')).join('') };
+const lum = c => { const [r, g, b] = hx(c).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
+function aplicarPaleta(nombre, custom) {
+  const root = document.documentElement, st = root.style;
+  VARS.forEach(v => st.removeProperty(v));
+  root.dataset.paleta = PALETAS[nombre] ? nombre : 'vino';
+  if (nombre !== 'custom') return;
+  const c = {...CUSTOM_DEF, ...(custom || {})}, claro = lum(c.bg) > .4;
+  const ink = claro ? mezcla(c.pri, '#000000', .55) : '#f6f1ea';
+  const set = {'--bg': c.bg, '--ink': ink, '--soft': mezcla(ink, c.bg, .62), '--card': claro ? mezcla(c.bg, '#ffffff', .55) : mezcla(c.bg, '#ffffff', .92),
+    '--env': mezcla(c.bg, c.pri, .8), '--env2': mezcla(c.bg, c.pri, .6), '--line': mezcla(c.bg, c.pri, .75), '--field': claro ? '#ffffff' : mezcla(c.bg, '#000000', .8),
+    '--wine': c.pri, '--rose': c.acc, '--gold': c.gold, '--cs': claro ? 'light' : 'dark'};
+  Object.entries(set).forEach(([k, v]) => st.setProperty(k, v));
+}
 
 /* ================= utilidades ================= */
 const $ = s => document.querySelector(s);
@@ -321,7 +352,7 @@ function getDia(d) {
   if (!b) return {...base, media: [], links: []};
   return {...b, dia: d, media: Array.isArray(b.media) ? b.media : [], links: Array.isArray(b.links) ? b.links : []};
 }
-function aplicarCfg() { cfg = {...DEF, ...(datos.config || {})}; document.documentElement.dataset.paleta = PALETAS[cfg.paleta] ? cfg.paleta : 'vino' }
+function aplicarCfg() { cfg = {...DEF, ...(datos.config || {})}; if ($('#panel').hidden || !cfgB) aplicarPaleta(cfg.paleta, cfg.custom) }
 
 const HEARTD = 'M12 20.5s-7.5-4.6-9.4-9C1.2 8.1 3.3 4.8 6.9 4.8c2.1 0 3.5 1.2 5.1 3.1 1.6-1.9 3-3.1 5.1-3.1 3.6 0 5.7 3.3 4.3 6.7-1.9 4.4-9.4 9-9.4 9z';
 const P = {
@@ -796,6 +827,7 @@ function pintarLista() {
     <label class="campo">Desde cuándo están juntos (para el contador del día 27)<input id="cfgFecha" type="date" value="${esc(cfg.fechaInicio)}"></label>
     <h3>Colores de la página</h3>
     <div class="paletas">${Object.entries(PALETAS).map(([k, [n, a, b, c]]) => `<button type="button" data-paleta="${k}" aria-pressed="${cfgB.paleta === k}"><i><b style="background:${a}"></b><b style="background:${b}"></b><b style="background:${c}"></b></i>${esc(n)}</button>`).join('')}</div>
+    ${cfgB.paleta === 'custom' ? `<div class="colores">${[['bg', 'Fondo'], ['pri', 'Principal'], ['acc', 'Acento'], ['gold', 'Sellos']].map(([k, l]) => `<label><input type="color" data-cc="${k}" value="${esc((cfgB.custom || CUSTOM_DEF)[k] || CUSTOM_DEF[k])}">${l}</label>`).join('')}</div>` : ''}
     <button type="button" class="primario" data-guardar-cfg>Guardar ajustes</button>
   </section>
   <section class="pcard"><h3>Foto secreta</h3>${fotoEditor()}</section>
@@ -869,7 +901,7 @@ function pintarPanel() { if (!esDueno) return pintarConectar(); if (vista === 'l
 function abrirPanel() { vista = 'lista'; cfgB = JSON.parse(JSON.stringify(cfg)); fsN = 0; pintarPanel(); $('#panel').hidden = false; document.body.style.overflow = 'hidden' }
 function cerrarPanel() {
   if (sucio && confirmar !== 'cerrar') { confirmar = 'cerrar'; toast('Tienes cambios sin guardar. Toca Cerrar otra vez para descartarlos.'); return }
-  confirmar = ''; sucio = false; detenerGrab(true); $('#panel').hidden = true; document.body.style.overflow = ''; render();
+  confirmar = ''; sucio = false; detenerGrab(true); $('#panel').hidden = true; document.body.style.overflow = ''; cfgB = null; render();
 }
 function editar(d) { borrador = JSON.parse(JSON.stringify(getDia(d))); borrador.dia = d; sucio = false; confirmar = ''; vista = 'editor'; pintarEditor(); $('#panel').scrollTop = 0 }
 function marcarSucio() { if (!sucio) { sucio = true; const b = $('.pbar>div'); if (b && !b.querySelector('.sucio')) b.insertAdjacentHTML('afterbegin', '<span class="sucio">Sin guardar</span>') } }
@@ -986,7 +1018,7 @@ $('#panel').addEventListener('click', async e => {
   if (t.dataset.editar) return editar(+t.dataset.editar);
   if (t.hasAttribute('data-volver')) { if (sucio && confirmar !== 'volver') { confirmar = 'volver'; toast('Hay cambios sin guardar. Toca “‹ Días” otra vez para descartarlos.'); return } confirmar = ''; sucio = false; vista = 'lista'; return pintarLista() }
   if (t.dataset.nav) { if (sucio && confirmar !== 'nav') { confirmar = 'nav'; toast('Hay cambios sin guardar. Toca otra vez para descartarlos.'); return } confirmar = ''; return editar(borrador.dia + +t.dataset.nav) }
-  if (t.dataset.paleta) { cfgB.paleta = t.dataset.paleta; document.documentElement.dataset.paleta = t.dataset.paleta; document.querySelectorAll('[data-paleta]').forEach(b => b.getAttribute('aria-pressed') !== null && b.setAttribute('aria-pressed', b === t)); return }
+  if (t.dataset.paleta) { cfgB.paleta = t.dataset.paleta; if (cfgB.paleta === 'custom' && !cfgB.custom) cfgB.custom = {...CUSTOM_DEF}; aplicarPaleta(cfgB.paleta, cfgB.custom); const y = $('#panel').scrollTop; pintarLista(); $('#panel').scrollTop = y; return }
   if (t.hasAttribute('data-guardar-cfg')) return guardarCfg();
   if (t.hasAttribute('data-fs-fin')) { fsN = 24; return actualizarFs() }
   if (t.hasAttribute('data-fs-ini')) { fsN = 0; return actualizarFs() }
@@ -1022,6 +1054,7 @@ $('#panel').addEventListener('input', e => {
   else if (t.dataset.l !== undefined) { borrador.links[+t.dataset.l][t.dataset.lf] = t.value; marcarSucio() }
   else if (t.dataset.fs) { cfgB.foto[t.dataset.fs] = +t.value; actualizarFs() }
   else if (t.hasAttribute('data-fsn')) { fsN = +t.value; actualizarFs() }
+  else if (t.dataset.cc) { cfgB.custom = {...CUSTOM_DEF, ...(cfgB.custom || {}), [t.dataset.cc]: t.value}; aplicarPaleta('custom', cfgB.custom) }
 });
 
 /* ================= eventos generales ================= */
