@@ -119,6 +119,22 @@
     }
    ],
    "links": []
+  },
+  "4": {
+   "tipo": "cupon",
+   "titulo": "Cupón: desayuno en la cama",
+   "texto": "Un desayuno preparado por mí, el día que tú elijas (con jugo de naranja, natural y recién exprimido)",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "Válido hasta el 31 de diciembre 2026. Incluye café o té a elección. (Debes avisar con al menos 12 horas de anticipación para mentalizarme a levantarme más temprano)",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": []
   }
  }
 }
