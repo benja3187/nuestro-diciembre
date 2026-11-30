@@ -135,6 +135,28 @@
    "pista": "",
    "media": [],
    "links": []
+  },
+  "5": {
+   "tipo": "juego",
+   "titulo": "Raspa y descubre",
+   "texto": "Iré dejando más razones escondidas por el calendario.",
+   "carta": false,
+   "juego": "raspar",
+   "premio": "",
+   "oculto": "Top 3 razones por las que te amo\n1. tu risa y tu sonrisa que me da mil años de vida\n2. tu buen corazón, disposición a ayudar y alma gentil\n3. tu paciencia, tu paz y tu amor",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mx3u6rr9-7lg15.jpg",
+     "pie": "y lo lindo que eres"
+    }
+   ],
+   "links": []
   }
  }
 }
