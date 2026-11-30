@@ -47,6 +47,36 @@
      "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273992a1f56ac5382848277cff2"
     }
    ]
+  },
+  "2": {
+   "tipo": "cancion",
+   "titulo": "La canción que me recuerda a ti",
+   "texto": "La primera de varias. Cada vez que salga una canción, guárdala: al final del mes tendrás nuestra playlist completa.\nMe emocioné tanto cuando supe que Olivia sacaría un álbum de amor, un álbum que podría dedicarle al amor de mi vida (al menos la parte enamorada), mi honeybee. Te amo ",
+   "carta": true,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "link de Spotify de “nuestra” canción",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mx3rl0kf-a9aqp.jpg",
+     "pie": "Florcitas blancas para mi honeybee"
+    }
+   ],
+   "links": [
+    {
+     "url": "https://open.spotify.com/track/407LgLkk1uM3wMO6jVRe0a?si=gCuD05XvSzuANkZ7N4qSGA&utm_source=copy-link",
+     "titulo": "honeybee",
+     "desc": "",
+     "img": "",
+     "imgUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2735cf234eeb7a2edf44bf64a46"
+    }
+   ]
   }
  }
 }
