@@ -4,7 +4,12 @@
   "deQuien": "Benja",
   "fechaInicio": "2024-04-14",
   "paleta": "navidad",
-  "foto": null
+  "foto": {
+   "src": "contenido/media/mx3qy7zh-t39vd.jpg",
+   "zoom": 1,
+   "x": 54,
+   "y": 65
+  }
  },
  "dias": {}
 }
