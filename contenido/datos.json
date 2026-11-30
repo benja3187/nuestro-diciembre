@@ -3,12 +3,18 @@
   "paraQuien": "Criss",
   "deQuien": "Benja",
   "fechaInicio": "2024-04-14",
-  "paleta": "nenufar",
+  "paleta": "custom",
   "foto": {
    "src": "contenido/media/mx3qy7zh-t39vd.jpg",
    "zoom": 1,
    "x": 54,
    "y": 65
+  },
+  "custom": {
+   "bg": "#839958",
+   "pri": "#105666",
+   "acc": "#d3968c",
+   "gold": "#f7f4d5"
   }
  },
  "dias": {
