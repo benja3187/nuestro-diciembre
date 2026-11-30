@@ -77,6 +77,48 @@
      "imgUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2735cf234eeb7a2edf44bf64a46"
     }
    ]
+  },
+  "3": {
+   "tipo": "foto",
+   "titulo": "Nuestras primeras fotos",
+   "texto": "Recordar esto me trae mucha nostalgia, ya casi 3 añitos de aquella primera vez, y con el paso del tiempo me sigo enamorando más y más de ti.\nEres lo más lindo que me ha pasado, gracias por llegar a mi vida ese verano del 2024, a cambiar mi forma de ver el amor, y el mundo, a enseñarme lo lindo que la vida puede ser, y darme el refugio, la paz y la confianza que siempre necesite. TE AMO 💕 ",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "la primera foto que tienen juntos",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mx3tju8a-e8dza.jpg",
+     "pie": "de besties"
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mx3tjw13-02ewa.jpg",
+     "pie": "nuestros primeros besitos"
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mx3tjzsb-403md.jpg",
+     "pie": "siempre atesoro ese recuerdo"
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mx3tjxng-2lhhg.jpg",
+     "pie": "que hacía la paty maldonado ahí JAJAJAJ"
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mx3tk1mt-7j2pn.jpg",
+     "pie": "siempre supimos que lo nuestro no era momentáneo "
+    }
+   ],
+   "links": []
   }
  }
 }
