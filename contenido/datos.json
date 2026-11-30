@@ -22,7 +22,7 @@
    "tipo": "juego",
    "titulo": "Empieza diciembre",
    "texto": "Bienvenido a nuestro calendario. Cada día de diciembre se abre un sobre nuevo, y solo ese día: nada de adelantarse.\n\nAdentro hay fotos, canciones, recuerdos, audios, cupones y algunos jueguitos que programé para ti. Este corazón lo dibuja una ecuación; lo que siento no cabe en ninguna.",
-   "carta": false,
+   "carta": true,
    "juego": "corazon",
    "premio": "",
    "oculto": "",
@@ -31,8 +31,22 @@
    "fecha": "",
    "lugar": "",
    "pista": "",
-   "media": [],
-   "links": []
+   "media": [
+    {
+     "k": "audio",
+     "src": "contenido/media/mx3rbmb7-sanqs.m4a",
+     "pie": ""
+    }
+   ],
+   "links": [
+    {
+     "url": "https://open.spotify.com/track/2LSsSV7V33wM9EKQA2xjGS?si=TagYVeoRR1W74A30XAlqRw&utm_source=copy-link&rowId=a7918d2ecd56515f",
+     "titulo": "Con La Brisa",
+     "desc": "Yo daré mi vida entera para sacarte de las penumbras 🩷",
+     "img": "contenido/media/mx3rg7es-4pz8j.jpg",
+     "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273992a1f56ac5382848277cff2"
+    }
+   ]
   }
  }
 }
