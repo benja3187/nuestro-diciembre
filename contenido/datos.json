@@ -139,7 +139,7 @@
   "5": {
    "tipo": "juego",
    "titulo": "Raspa y descubre",
-   "texto": "Iré dejando más razones escondidas por el calendario.",
+   "texto": "",
    "carta": false,
    "juego": "raspar",
    "premio": "",
