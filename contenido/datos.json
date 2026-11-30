@@ -157,6 +157,38 @@
     }
    ],
    "links": []
+  },
+  "6": {
+   "tipo": "recuerdo",
+   "titulo": "Donde empezó todo",
+   "texto": "El día que se transformaría en el día favorito de toda mi vida.\nPor fin pudimos concretar nuestro viaje a la playa, después de haberlo pospuesto coincidió ser un 14/04/2024, el número 4 simboliza  estabilidad, orden, estructura y la construcción de bases sólidas.\nEse día sentamos las bases de nuestra relación, a penas te vi supe que quería tener algo contigo, y a penas te bese supe que ese algo lo quería para toda mi vida.\n",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "14 de abril del 2024",
+   "lugar": "",
+   "pista": "captura del primer chat o foto del lugar donde se conocieron",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mx3udwo9-z9rxm.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mx3udzfa-9cvik.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mx3ue1at-giigg.jpg",
+     "pie": ""
+    }
+   ],
+   "links": []
   }
  }
 }
