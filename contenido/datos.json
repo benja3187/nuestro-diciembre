@@ -205,6 +205,46 @@
    "pista": "nota de voz de ~30 s diciéndole buenos días",
    "media": [],
    "links": []
+  },
+  "8": {
+   "tipo": "historia",
+   "titulo": "Nuestra historia · capítulo 1",
+   "texto": "Había una vez dos personas que no sabían que se estaban buscando…",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "escribir cómo se conocieron, como cuento",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mx4pial6-g7bbk.jpg",
+     "pie": "era el destino"
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mx4picbo-02d5u.jpg",
+     "pie": "quien nos unió "
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mx4pmifa-40pky.jpg",
+     "pie": "para siempre estar"
+    }
+   ],
+   "links": [
+    {
+     "url": "https://open.spotify.com/track/3U5JVgI2x4rDyHGObzJfNf?si=WmeKYQ3HRvCIEacua7Jz0g&utm_source=copy-link",
+     "titulo": "Unwritten",
+     "desc": "Natasha Bedingfield · Unwritten · Song · 2004",
+     "img": "contenido/media/mx4plxc2-yeo6y.jpg",
+     "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273b337e1ca6629a53c66a3b0d4"
+    }
+   ]
   }
  }
 }
