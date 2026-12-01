@@ -189,6 +189,22 @@
     }
    ],
    "links": []
+  },
+  "7": {
+   "tipo": "audio",
+   "titulo": "Buenos días, en voz alta",
+   "texto": "Dale play antes de levantarte.",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "nota de voz de ~30 s diciéndole buenos días",
+   "media": [],
+   "links": []
   }
  }
 }
