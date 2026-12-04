@@ -203,7 +203,13 @@
    "fecha": "",
    "lugar": "",
    "pista": "nota de voz de ~30 s diciéndole buenos días",
-   "media": [],
+   "media": [
+    {
+     "k": "audio",
+     "src": "contenido/media/mx8ft066-ua4e8.m4a",
+     "pie": "Escúchalo en la mañana jeje"
+    }
+   ],
    "links": []
   },
   "8": {
