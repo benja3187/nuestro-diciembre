@@ -273,6 +273,22 @@
     }
    ],
    "links": []
+  },
+  "10": {
+   "tipo": "juego",
+   "titulo": "Atrapa 50 corazones",
+   "texto": "",
+   "carta": false,
+   "juego": "atrapa",
+   "premio": "¡Ganaste! (como en todos los juegos que jugamos) el premio es una noche de películas donde tú eliges la peli o anime y yo no reclamo.\nPD: avísame con anticipación para dormir antes y prepararme mentalmente para no quedarme dormido",
+   "oculto": "",
+   "meta": 50,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": []
   }
  }
 }
