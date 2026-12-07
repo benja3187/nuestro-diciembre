@@ -287,7 +287,13 @@
    "fecha": "",
    "lugar": "",
    "pista": "",
-   "media": [],
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mxdeu7bz-caxeg.jpg",
+     "pie": "mi peli favorita es cuando el conejo de alicia besa a clawdeen de mh"
+    }
+   ],
    "links": []
   }
  }
