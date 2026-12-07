@@ -251,6 +251,28 @@
      "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273b337e1ca6629a53c66a3b0d4"
     }
    ]
+  },
+  "9": {
+   "tipo": "video",
+   "titulo": "nunca me quiero separar de ti <3",
+   "texto": "Este video me hace pensar en nosotros cada vez que lo veo.\nNormalmente, cuando nos despedimos, intento ser fuerte y decirte \"todo estará bien, amor\" o \"pronto nos volveremos a ver\", buscando el lado positivo de la situación. Sin embargo, la realidad es que me duele demasiado dejarte ir. Me da mucha tristeza volver al lugar donde me hiciste tan feliz y sentir el vacío de estar solo otra vez. Lo único que deseo es que sigamos creciendo juntos y llegue el día en que ya no tengamos que despedirnos, porque al fin tendremos nuestro propio espacio, por siempre y para siempre.",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "un video que te haga pensar en ustedes, o uno grabado por ti",
+   "media": [
+    {
+     "k": "video",
+     "src": "contenido/media/mxdekaew-2m4f9.mov",
+     "pie": "literalmente nosotros"
+    }
+   ],
+   "links": []
   }
  }
 }
