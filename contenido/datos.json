@@ -341,6 +341,56 @@
    "pista": "",
    "media": [],
    "links": []
+  },
+  "15": {
+   "tipo": "recuerdo",
+   "titulo": "el día en el que dije que si",
+   "texto": "",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "14 de abril del 2024",
+   "lugar": "playa punta parra",
+   "pista": "link de una canción alegre",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mxkqqx99-h8eg7.jpg",
+     "pie": "playa punta parra"
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxkqruir-1byf9.jpg",
+     "pie": "el si más feliz de mi vida"
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxkqrwyr-5z54p.jpg",
+     "pie": "pero medio treking que tuvimos q hacer"
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxkqrzke-30tqa.jpg",
+     "pie": "aún así amo cada detalle de ese día "
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxkqs3l1-e7i3g.jpg",
+     "pie": "y por sobretodo te amo a ti "
+    }
+   ],
+   "links": [
+    {
+     "url": "https://open.spotify.com/track/0Lmbke3KNVFXtoH2mMSHCw?si=CGDG_d_qSqmSIUGWsurhog&utm_source=copy-link",
+     "titulo": "the boy is mine",
+     "desc": "",
+     "img": "",
+     "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738b58d20f1b77295730db15b4"
+    }
+   ]
   }
  }
 }
