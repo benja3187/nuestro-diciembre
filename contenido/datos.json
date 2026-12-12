@@ -295,6 +295,36 @@
     }
    ],
    "links": []
+  },
+  "13": {
+   "tipo": "cancion",
+   "titulo": "ur so pretty",
+   "texto": "eres y siempre serás lo más lindo que me ha pasado, cada día que te veo se convierte en el mejor día de mi vida, tu sonrisa es lo más hermoso que jamás veré ",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "audio leyendo un poema o una carta",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mxkq776w-fn0mo.jpg",
+     "pie": "bello bello"
+    }
+   ],
+   "links": [
+    {
+     "url": "https://open.spotify.com/track/1Jt24MPLz6fGXSCTlXTjzF?si=oDkRqD3HRmi2iI73jdsyoQ&utm_source=copy-link",
+     "titulo": "ur so pretty",
+     "desc": "",
+     "img": "",
+     "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2734f2deb418d4c92cfc8adbdfe"
+    }
+   ]
   }
  }
 }
