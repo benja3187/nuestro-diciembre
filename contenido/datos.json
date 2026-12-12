@@ -325,6 +325,22 @@
      "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2734f2deb418d4c92cfc8adbdfe"
     }
    ]
+  },
+  "14": {
+   "tipo": "juego",
+   "titulo": "Une las estrellas",
+   "texto": "un jueguito un poco cursi jejeje espero te guste mi corazón ",
+   "carta": false,
+   "juego": "constelacion",
+   "premio": "Catorce estrellas, como el día de hoy. Si hasta el cielo se pone de acuerdo para dibujarte un corazón, imagínate yo.",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": []
   }
  }
 }
