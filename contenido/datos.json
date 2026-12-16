@@ -423,6 +423,36 @@
     }
    ],
    "links": []
+  },
+  "17": {
+   "tipo": "cancion",
+   "titulo": "Lo fácil que se me hizo amarte",
+   "texto": "Mi pasado en el amor es caótico, siempre con muchas complicaciones. Pero cuando te conocí a ti, todo parecía tan fácil, enamorarme de ti, amarte a ti, es muy fácil. Eres la persona más linda, y de buen corazón que conozco, brillas con tanta intensidad mi corazoncito, un brillo que a veces te olvidas que está ahí pero sigue brillando y muy fuerte. Te amo mi vida ",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "4 fotos de paseos o viajes juntos",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mxqlypp1-ej18o.jpg",
+     "pie": "te amo"
+    }
+   ],
+   "links": [
+    {
+     "url": "https://open.spotify.com/track/46D0hYb1B7qiU33VtXt21W?si=zk_oBEzYT1-o9F9SN6GKBQ&utm_source=copy-link",
+     "titulo": "Easy",
+     "desc": "",
+     "img": "",
+     "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27357769ab845301851d5c08e31"
+    }
+   ]
   }
  }
 }
