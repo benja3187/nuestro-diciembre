@@ -571,6 +571,22 @@
     }
    ],
    "links": []
+  },
+  "22": {
+   "tipo": "historia",
+   "titulo": "Nuestra historia · capítulo 3",
+   "texto": "Lo que viene…\nEste 2027 será un año de muchos cambios para mí, tengo mucha incertidumbre de cada aspecto de mi vida.\nDe todos menos de tu amor.\nEste 2027 cumplimos ya 3 añitos juntos, y espero que cada uno siga creciendo\nprofesional y personalmente, pero sobretodo en nuestra relación.",
+   "carta": true,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "tres sueños que quieren cumplir juntos",
+   "media": [],
+   "links": []
   }
  }
 }
