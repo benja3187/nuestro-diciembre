@@ -469,6 +469,22 @@
    "pista": "",
    "media": [],
    "links": []
+  },
+  "19": {
+   "tipo": "cupon",
+   "titulo": "Cupón: yo me encargo",
+   "texto": "Un día libre de todas las tareas: yo me hago cargo del almuerzo, la loza, los planes y lo que se acumule.",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "Canjeable un día que estés cansado o con mucho que hacer.",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": []
   }
  }
 }
