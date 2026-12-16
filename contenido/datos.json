@@ -509,6 +509,68 @@
      "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273398b33d097dfb16349ca7301"
     }
    ]
+  },
+  "21": {
+   "tipo": "foto",
+   "titulo": "Nosotros este año",
+   "texto": "Con el paso del tiempo menos fotitos tenemos juntos, y aunque no me gusta, sé que es por el paso y la evolución de nuestra relación, amo cada momento contigo, ya sea que tengan fotito o no.",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "6 fotos de este año",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmfjb7-kgwcu.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmflti-kfkzt.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmfo37-o3n3k.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmfuda-2pyt7.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmfx45-zfjtg.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmhnw1-xedec.png",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmhrpj-784l2.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmhx60-a2e3i.jpg",
+     "pie": ""
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqmi616-1qq23.jpg",
+     "pie": ""
+    }
+   ],
+   "links": []
   }
  }
 }
