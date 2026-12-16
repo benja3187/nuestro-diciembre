@@ -453,6 +453,22 @@
      "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27357769ab845301851d5c08e31"
     }
    ]
+  },
+  "18": {
+   "tipo": "juego",
+   "titulo": "Compilando lo que siento",
+   "texto": "Intenté explicar mi amor por ti en código, te dirás ¿por qué en código? el código es lenguaje universal y la base de cualquier elemento de la era digital, y este código específico, es un código infinito, tal cual\ncomo nuestro amor",
+   "carta": false,
+   "juego": "terminal",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": []
   }
  }
 }
