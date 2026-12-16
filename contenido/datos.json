@@ -485,6 +485,30 @@
    "pista": "",
    "media": [],
    "links": []
+  },
+  "20": {
+   "tipo": "cancion",
+   "titulo": "nuestra canción favorita",
+   "texto": "esta es una canción súper importante para nosotros y nuestra historia, de mis recuerdos favoritos contigo son con esta canción.\nAunque parezca chistoso realmente recuerdo esto y me enamoro más y más de ti, gracias por ser parte de mi vida y mis locuras",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "link de la canción que cantan juntos",
+   "media": [],
+   "links": [
+    {
+     "url": "https://open.spotify.com/track/5QKk5N5xJQGsWMhPM80Kfv?si=gSmX0vv_QkuYewd8Motmlg&utm_source=copy-link",
+     "titulo": "No se habla de Bruno",
+     "desc": "Carolina Gaitán - La Gaita, Mauro Castillo, Daniela Sierra, Juanse Diez, Isabel Garcés, Olga Lucía Vives, Encanto - Elenco · Encanto (Banda Sonora Original en Español) · Song · 2021",
+     "img": "",
+     "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273398b33d097dfb16349ca7301"
+    }
+   ]
   }
  }
 }
