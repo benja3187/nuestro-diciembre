@@ -391,6 +391,38 @@
      "imgUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738b58d20f1b77295730db15b4"
     }
    ]
+  },
+  "16": {
+   "tipo": "historia",
+   "titulo": "Nuestra historia · capítulo 2",
+   "texto": "La primera cita…\nLa primera cita…\n(perdón lo tarde amor)\nestá no exactamente nuestra primera cita, pero si una muy importante. Esta visita a talca fue una de mis favoritas, ya éramos todo, y vivirlo todo contigo fue lo mejor (aunque casi nos asaltan).\nSiento que la destaco mucho porque fue muy simple, tú, yo y una caminata. No necesito nada más que no seas tú.",
+   "carta": true,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "contar la primera cita",
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/mxqlref0-yyubu.jpg",
+     "pie": "te amo mi vida "
+    },
+    {
+     "k": "img",
+     "src": "contenido/media/mxqlri5v-u88ow.jpg",
+     "pie": "por más añitos juntos"
+    },
+    {
+     "k": "video",
+     "src": "contenido/media/mxqlrsz9-a5shd.mov",
+     "pie": "uyyyy"
+    }
+   ],
+   "links": []
   }
  }
 }
