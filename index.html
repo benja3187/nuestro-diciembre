@@ -204,6 +204,13 @@ audio{width:100%;margin:4px 0 14px}
 .rango output{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
 .embed{width:100%;border:0;border-radius:14px;margin-bottom:6px;display:block}
 .embed.yt{aspect-ratio:16/9;height:auto}
+.obra{position:relative;width:100%;aspect-ratio:3/4;max-height:72vh;border-radius:14px;overflow:hidden;background:#000;margin-bottom:6px}
+.obra iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.obra .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;border:0;background:radial-gradient(circle at 50% 45%,#3a0d1f,#000 70%);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.obra .play span{font-size:46px;line-height:1}
+.obra .play small{font-weight:400;font-size:13px;opacity:.75}
+.obra-acc{display:flex;gap:8px;margin-bottom:6px}
+.obra-acc a,.obra-acc button{flex:1;text-align:center;padding:9px;border-radius:10px;border:1px solid var(--line,#0002);background:var(--env);color:inherit;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
 .mini{font-size:13px;color:var(--soft)}
 code{font-size:13px;background:var(--env);padding:1px 5px;border-radius:5px}
 </style>
@@ -492,8 +499,11 @@ function linkVista(l) {
   const y = ytId(l.url), s = spInfo(l.url);
   if (y) return `<iframe class="embed yt" src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(l.titulo || 'Video')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>${l.desc ? `<p class="mini">${esc(l.desc)}</p>` : ''}`;
   if (s) return `<iframe class="embed" style="height:${s.t === 'track' ? 152 : 352}px" src="https://open.spotify.com/embed/${s.t}/${s.id}" title="${esc(l.titulo || 'Spotify')}" allow="encrypted-media; clipboard-write; autoplay" loading="lazy"></iframe>${l.desc ? `<p class="mini">${esc(l.desc)}</p>` : ''}`;
+  if (obraPropia(l.url)) return `<div class="obra" data-obra="${esc(l.url)}"><button type="button" class="play" data-obra-play><span>❀</span>${esc(l.titulo || 'Tocar para ver')}<small>Toca para empezar · sube el brillo</small></button></div>` +
+    `<div class="obra-acc"><button type="button" data-obra-otra>Ver de nuevo</button><a href="${esc(l.url)}" target="_blank" rel="noopener">Pantalla completa</a></div>${l.desc ? `<p class="mini">${esc(l.desc)}</p>` : ''}`;
   return linkCard(l);
 }
+function obraPropia(u) { try { const x = new URL(u, location.href); return x.origin === location.origin && /\.html?$/i.test(x.pathname) && x.pathname.startsWith(location.pathname.replace(/[^/]*$/, '')) } catch (e) { return false } }
 function galeria(fotos) {
   if (fotos.length === 1) { const f = fotos[0]; return `<figure class="foto"><img src="${esc(src(f.src))}" alt="${esc(f.pie || 'Foto')}">${f.pie ? `<figcaption>${esc(f.pie)}</figcaption>` : ''}</figure>` }
   return `<div class="gal"><div class="gal-pista">${fotos.map((f, i) => `<figure><img src="${esc(src(f.src))}" alt="${esc(f.pie || 'Foto ' + (i + 1))}" loading="lazy">${f.pie ? `<figcaption>${esc(f.pie)}</figcaption>` : ''}</figure>`).join('')}</div>` +
@@ -1079,6 +1089,8 @@ document.addEventListener('keydown', e => {
 $('#contenido').addEventListener('click', e => {
   const g = e.target.closest('[data-g]');
   if (g) { const p = g.closest('.gal').querySelector('.gal-pista'); p.scrollBy({left: +g.dataset.g * p.clientWidth, behavior: 'smooth'}) }
+  const op = e.target.closest('[data-obra-play],[data-obra-otra]');
+  if (op) { const o = (op.closest('.obra') || op.parentElement.previousElementSibling); if (o && o.dataset.obra) o.innerHTML = `<iframe src="${esc(o.dataset.obra)}" title="Animación" allow="fullscreen" allowfullscreen></iframe>` }
   const c = e.target.closest('[data-canje]');
   if (c) { const d = +c.dataset.canje; canjes[d] = new Date().toLocaleDateString('es-CL', {day: 'numeric', month: 'short'}); store.set(KEY + '-canjes', canjes); confeti();
     $('#contenido .tras').innerHTML = cupon(getDia(d)) }

@@ -587,6 +587,30 @@
    "pista": "tres sueños que quieren cumplir juntos",
    "media": [],
    "links": []
+  },
+  "30": {
+   "tipo": "juego",
+   "titulo": "Te amo en 16 idiomas",
+   "texto": "",
+   "carta": false,
+   "juego": "idiomas",
+   "premio": "Y en todos significa lo mismo: que te elijo, hoy y el año que viene.",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": [
+    {
+     "url": "https://benja3187.github.io/nuestro-diciembre/flor-del-amor.html",
+     "titulo": "Y en 117 idiomas más: tocar para verla florecer",
+     "desc": "Una flor hecha solo de frases que dicen «te amo», cada una en su idioma y su escritura. Cuando termine de abrirse, arrástrala para girarla. (Código original: Arpita Tech AI)",
+     "img": "",
+     "imgUrl": ""
+    }
+   ]
   }
  }
 }
