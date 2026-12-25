@@ -588,6 +588,22 @@
    "media": [],
    "links": []
   },
+  "25": {
+   "tipo": "mensaje",
+   "titulo": "¡Feliz Navidad!",
+   "texto": "",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "primera pista de la búsqueda del tesoro",
+   "media": [],
+   "links": []
+  },
   "30": {
    "tipo": "juego",
    "titulo": "Te amo en 16 idiomas",
