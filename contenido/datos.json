@@ -601,7 +601,13 @@
    "fecha": "",
    "lugar": "",
    "pista": "primera pista de la búsqueda del tesoro",
-   "media": [],
+   "media": [
+    {
+     "k": "img",
+     "src": "contenido/media/my2f0uo8-xlhmy.jpg",
+     "pie": "ojalá despertar así contigo por siempre"
+    }
+   ],
    "links": []
   },
   "30": {
