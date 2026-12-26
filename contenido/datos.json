@@ -634,6 +634,30 @@
     }
    ]
   },
+  "27": {
+   "tipo": "mensaje",
+   "titulo": "Cuánto llevamos",
+   "texto": "Y quiero que estos números sigan subiendo mucho tiempo.",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": [
+    {
+     "url": "https://benja3187.github.io/nuestro-diciembre/nuestros-dias.html",
+     "titulo": "Mira cómo florece",
+     "desc": "",
+     "img": "",
+     "imgUrl": ""
+    }
+   ]
+  },
   "30": {
    "tipo": "juego",
    "titulo": "Te amo en 16 idiomas",
