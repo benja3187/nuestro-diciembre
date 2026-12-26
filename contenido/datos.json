@@ -610,6 +610,30 @@
    ],
    "links": []
   },
+  "26": {
+   "tipo": "mensaje",
+   "titulo": "Mírame a los ojos",
+   "texto": "",
+   "carta": false,
+   "juego": "",
+   "premio": "",
+   "oculto": "",
+   "meta": 12,
+   "condiciones": "",
+   "fecha": "",
+   "lugar": "",
+   "pista": "",
+   "media": [],
+   "links": [
+    {
+     "url": "https://benja3187.github.io/nuestro-diciembre/mis-ojos.html",
+     "titulo": "Mira hasta el final",
+     "desc": "(Animación original: iremcnar)",
+     "img": "",
+     "imgUrl": ""
+    }
+   ]
+  },
   "30": {
    "tipo": "juego",
    "titulo": "Te amo en 16 idiomas",

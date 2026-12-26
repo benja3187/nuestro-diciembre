@@ -499,7 +499,7 @@ function linkVista(l) {
   const y = ytId(l.url), s = spInfo(l.url);
   if (y) return `<iframe class="embed yt" src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(l.titulo || 'Video')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>${l.desc ? `<p class="mini">${esc(l.desc)}</p>` : ''}`;
   if (s) return `<iframe class="embed" style="height:${s.t === 'track' ? 152 : 352}px" src="https://open.spotify.com/embed/${s.t}/${s.id}" title="${esc(l.titulo || 'Spotify')}" allow="encrypted-media; clipboard-write; autoplay" loading="lazy"></iframe>${l.desc ? `<p class="mini">${esc(l.desc)}</p>` : ''}`;
-  if (obraPropia(l.url)) return `<div class="obra" data-obra="${esc(l.url)}"><button type="button" class="play" data-obra-play><span>❀</span>${esc(l.titulo || 'Tocar para ver')}<small>Toca para empezar · sube el brillo</small></button></div>` +
+  if (obraPropia(l.url)) return `<div class="obra" data-obra="${esc(l.url)}"><button type="button" class="play" data-obra-play><span>${/ojos/.test(l.url) ? '◉' : '❀'}</span>${esc(l.titulo || 'Tocar para ver')}<small>Toca para empezar · sube el brillo</small></button></div>` +
     `<div class="obra-acc"><button type="button" data-obra-otra>Ver de nuevo</button><a href="${esc(l.url)}" target="_blank" rel="noopener">Pantalla completa</a></div>${l.desc ? `<p class="mini">${esc(l.desc)}</p>` : ''}`;
   return linkCard(l);
 }

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mis ojos</title>
+<!-- Animación basada en "Eye → Space" de iremcnar (https://github.com/iremcnar/eyeTutorial),
+     original en Python/Tkinter; esta es una versión en JavaScript para el navegador. -->
+<style>
+html,body{margin:0;height:100%;background:#010203;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#msg{position:fixed;left:0;right:0;top:72%;margin:0;padding:0 18px;text-align:center;color:#ffd9e6;
+  font:700 clamp(16px,5.2vmin,30px)/1.5 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  text-shadow:0 0 14px #ff4f8b,0 0 3px #000,0 0 8px #000;pointer-events:none}
+#msg span{opacity:0;transition:opacity .5s}
+#msg span.on{opacity:1}
+#msg .ti{color:#fff;text-shadow:0 0 10px #ff6fa1,0 0 26px #ff2f74,0 0 4px #000}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Un ojo dibujado con letras se abre; la cámara entra en la pupila, cruza un cielo de estrellas y llega a un corazón."></canvas>
+<p id="msg" aria-label="Mis ojos solo se iluminan así por ti"></p>
+<script>
+'use strict';
+const $c = document.getElementById('c'), ctx = $c.getContext('2d'), $m = document.getElementById('msg');
+
+/* ---------- línea de tiempo (segundos) ---------- */
+const T_OPEN = .9, T_OPEN_D = 2.4, T_BLINK = 4, T_Z0 = 5.4, T_ZD = 20, ZEND = 14, T_SPACE = T_Z0 + T_ZD;
+const T_HEART = T_Z0 + 3.5, T_HEART_D = 17, T_MSG = 22.5;
+const WO = .78, HU = .30, HL = .20, RI = .27, RP0 = .098, GS0 = .085, HALF = .70;
+const RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$", NR = RAMP.length - 1;
+const CI = {}; [...RAMP].forEach((ch, i) => CI[ch] = i);
+
+/* ---------- utilidades ---------- */
+function azar(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+const rng = azar(5), prnd = azar(9), uni = (r, a, b) => a + (b - a) * r();
+const {abs, min, max, sin, cos, exp, sqrt, floor, PI, pow, atan2, hypot} = Math;
+const cl01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const ss = (a, b, x) => { const t = cl01((x - a) / (b - a)); return t * t * (3 - 2 * t) };
+const ease = t => { t = cl01(t); return t * t * (3 - 2 * t) };
+function norm(o, k = 4) { let m = 0, v = 0; for (const x of o) m += x; m /= o.length; for (const x of o) v += (x - m) ** 2; v = sqrt(v / o.length) * k + 1e-9; for (let i = 0; i < o.length; i++) o[i] = cl01(.5 + (o[i] - m) / v); return o }
+const TN = 512, TM = 511;
+function tex2d(grids) {
+  const o = new Float32Array(TN * TN); let amp = 1;
+  for (const g of grids) {
+    const b = Float32Array.from({length: g * g}, rng), i0 = new Int32Array(TN), i1 = new Int32Array(TN), f = new Float32Array(TN);
+    for (let i = 0; i < TN; i++) { const x = i * g / TN; i0[i] = floor(x) % g; i1[i] = (i0[i] + 1) % g; const q = x - floor(x); f[i] = q * q * (3 - 2 * q) }
+    for (let y = 0; y < TN; y++) { const a = i0[y] * g, c = i1[y] * g, fy = f[y];
+      for (let x = 0; x < TN; x++) { const p = b[a + i0[x]], q = b[c + i0[x]], fx = f[x], u = p + (b[a + i1[x]] - p) * fx, w = q + (b[c + i1[x]] - q) * fx; o[y * TN + x] += amp * (u + (w - u) * fy) } }
+    amp *= .55;
+  }
+  return norm(o);
+}
+function noise1d(n, g) { const b = Float32Array.from({length: g}, rng), o = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i * g / n, a = floor(x) % g; let f = x - floor(x); f = f * f * (3 - 2 * f); o[i] = b[a] * (1 - f) + b[(a + 1) % g] * f } return o }
+function bil(t, u, v) {
+  const a = floor(u), b = floor(v), fu = u - a, fv = v - b, i0 = a & TM, j0 = (b & TM) * TN, i1 = (a + 1) & TM, j1 = ((b + 1) & TM) * TN;
+  const p = t[j0 + i0], q = t[j1 + i0], x = p + (t[j0 + i1] - p) * fu, y = q + (t[j1 + i1] - q) * fu;
+  return x + (y - x) * fv;
+}
+const TS = tex2d([3, 10, 32, 100]), TG = tex2d([4, 12, 32, 80]), TW = Float32Array.from({length: TN * TN}, rng);
+const cresta = t => t.map(x => 1 - abs(2 * x - 1)), TV = cresta(tex2d([5, 12, 30])), TV2 = cresta(tex2d([3, 7, 16]));
+const NA = 4096, mez = (a, b, c) => { const x = noise1d(NA, a), y = noise1d(NA, b), z = noise1d(NA, c); return norm(x.map((v, i) => .5 * v + .3 * y[i] + .2 * z[i]), 3) };
+const A1 = mez(900, 300, 120), A2 = mez(700, 200, 80), A3 = norm(noise1d(NA, 13), 3), A4 = norm(noise1d(NA, 48), 3);
+
+const NS = 3200, SX = new Float32Array(NS), SY = new Float32Array(NS), SD = new Float32Array(NS), SB = new Float32Array(NS), SPH = new Float32Array(NS), SF = new Float32Array(NS), SCOL = new Float32Array(NS * 3);
+for (let i = 0; i < NS; i++) {
+  SX[i] = uni(rng, -1, 1); SY[i] = uni(rng, -1.5, 1.5); SD[i] = uni(rng, .06, 1); SB[i] = .1 + .9 * rng() ** 3.5; SPH[i] = rng() * 6.28; SF[i] = uni(rng, 1, 3.5);
+  const k = rng() ** 1.5; SCOL[i * 3] = .7 + .3 * k; SCOL[i * 3 + 1] = .82 - .02 * k; SCOL[i * 3 + 2] = 1 - .45 * k;
+}
+const GZ = [[0, 0, 0]]; { const g = azar(4); let t = 1.7; while (t < 40) { GZ.push([t, uni(g, -.045, .045), uni(g, -.022, .02)]); t += uni(g, .9, 2.4) } }
+const UP_L = [], LO_L = []; { const l = azar(21); for (let i = 0; i < 44; i++) UP_L.push([-.92 + 1.84 * i / 43, uni(l, .92, 1.08)]); for (let i = 0; i < 20; i++) LO_L.push([-.7 + 1.4 * i / 19, uni(l, .9, 1.1)]) }
+
+/* ---------- grilla: el ancho manda, para que el ojo quepa en un celular vertical ---------- */
+const SS = 2;
+let CW, CH, COLS, ROWS, W, H, U, GW, GH, img, spB, pmc, vigc, li, idx, fg, HSC, atlas, mask, mctx, colC, colX, colD, prev;
+function init() {
+  const dpr = min(2, devicePixelRatio || 1), w = innerWidth || 300, h = innerHeight || 400;
+  // En pantallas anchas el encuadre se limita para que se vean párpados y ceja
+  const cssW = min(w, h * 1.4), nc = max(60, min(110, Math.round(cssW / 5)));
+  CW = max(3, Math.round(cssW * dpr / nc)); CH = Math.round(CW * 1.75);
+  COLS = Math.ceil(w * dpr / CW / 2) * 2 + 2; ROWS = Math.ceil(h * dpr / CH / 2) * 2;
+  W = COLS * CW; H = ROWS * CH; U = cssW * dpr / (2 * HALF); GW = COLS * SS; GH = ROWS * SS;
+  $c.width = Math.round(w * dpr); $c.height = Math.round(h * dpr);
+  const n = COLS * ROWS;
+  img = new Float32Array(GW * GH * 3); pmc = new Float32Array(n); vigc = new Float32Array(n); li = new Float32Array(n);
+  idx = new Uint8Array(n); fg = new Float32Array(n * 3); prev = new Int16Array(n).fill(-1); HSC = new Float32Array(n);
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) HSC[r * COLS + c] = ((((r * 73856093) ^ (c * 19349663) ^ 0x5bd1e995) >>> 0) % 1009) / 1009;
+  atlas = document.createElement('canvas'); atlas.width = CW * RAMP.length; atlas.height = CH;
+  const a = atlas.getContext('2d'); a.fillStyle = '#000'; a.fillRect(0, 0, atlas.width, CH);
+  a.fillStyle = '#fff'; a.textAlign = 'center'; a.textBaseline = 'middle'; a.font = `bold ${CW / .6}px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace`;
+  [...RAMP].forEach((ch, i) => { a.save(); a.beginPath(); a.rect(i * CW, 0, CW, CH); a.clip(); a.fillText(ch, (i + .5) * CW, CH * .52); a.restore() });
+  mask = document.createElement('canvas'); mask.width = W; mask.height = H; mctx = mask.getContext('2d', {alpha: false});
+  colC = document.createElement('canvas'); colC.width = COLS; colC.height = ROWS; colX = colC.getContext('2d'); colD = colX.createImageData(COLS, ROWS);
+}
+
+/* ---------- movimiento del ojo ---------- */
+function blink(t) { const d = t - T_BLINK; if (d < 0 || d > .36) return 0; if (d < .09) return ease(d / .09); if (d < .12) return 1; return 1 - ease((d - .12) / .24) }
+function lidOpen(t) { let k = ease((t - T_OPEN) / T_OPEN_D); k *= 1 + .035 * sin(PI * k); return min(1, k) * (1 - .985 * blink(t)) }
+function gaze(t) {
+  let p = GZ[0], c = GZ[0]; for (const g of GZ) { if (g[0] <= t) { p = c; c = g } else break }
+  const k = ease((t - c[0]) / .09), amp = 1 - ease((t - T_Z0) / 2.5);
+  return [(p[1] + (c[1] - p[1]) * k + .003 * sin(t * 1.3)) * amp, (p[2] + (c[2] - p[2]) * k + .002 * sin(t * 1.1 + 1) - .03 * blink(t)) * amp];
+}
+function lids(s, ou) {
+  const a = max(-1.3, min(1.3, s)), cu = max(0, 1 - ((a + .12) / (a < -.12 ? .88 : 1.12)) ** 2) ** .8, cl = max(0, 1 - (a - .08) ** 2) ** .9;
+  const vc = .03 * cl, vl = vc + (HL * cl - vc) * (.35 + .65 * ou); return [vl + (-HU * cu - vl) * ou, vl, cl];
+}
+
+/* ---------- nebulosa que se vuelve corazón ---------- */
+const N = [0, 0, 0];
+function nebula(x, y, sz, hm, t, amt) {
+  const hx = x / sz, hy = -y / sz;
+  if (hx * hx + hy * hy > 30) { N[0] = N[1] = N[2] = 0; return }
+  const nC = bil(TG, hx * 16 + 400, hy * 16 + 100), nD = bil(TG, hx * 16 + 90, hy * 16 + 530), nA = bil(TG, hx * 42 + 300, hy * 42 + 700 + t * .8), nB = bil(TG, hx * 110 + 80, hy * 110 + 200);
+  const wob = (1 - .65 * hm) * .4, xw = hx + wob * (nC - .5) + .05 * (nA - .5), yw = hy + wob * (nD - .5) + .05 * (nA - .5);
+  const qc = sqrt(xw * xw + yw * yw) / .8 - 1, yh = 1.12 * (yw + .1) - .78 * pow(xw * xw + .0015, .25);
+  const q = qc * (1 - hm) + (sqrt(xw * xw + yh * yh) - 1) * hm, ins = cl01(-q / (.8 - .35 * hm)), qp = max(0, min(10, q));
+  const body = (q < 0 ? .5 + .5 * sqrt(ins) : exp(-qp * (3 + 2.5 * hm)) * .5) * (1 + (.8 * nB - .38) * .8), k = ins ** .8;
+  const halo = q > 0 ? exp(-qp * 1.6) * .2 * (.5 + nA) : 0;
+  const rid = cl01((bil(TV, xw * 120 + 50, yw * 120 + 300 + t * .6) - .86) * 7), red = exp(-(((q + .04) / .14) ** 2)) * (.2 + .9 * rid) * (.5 + nA) + rid * cl01(-q) * .25;
+  N[0] = (body * (.92 + .08 * k) + halo * .78 + red * .95) * amt;
+  N[1] = (body * (.16 + .42 * k) + halo * .10 + red * .16) * amt;
+  N[2] = (body * (.40 + .38 * k) + halo * .30 + red * .34) * amt;
+}
+
+/* ---------- mundo ---------- */
+let streaks = [], nextShoot = 1e9, comet = false;
+function world(t, dt, prog) {
+  const vf = .01 + .05 * prog + (t > T_SPACE ? .015 : 0);
+  for (let i = 0; i < NS; i++) { SD[i] -= vf * dt; if (SD[i] < .06) { SD[i] += .94; SX[i] = uni(rng, -1, 1); SY[i] = uni(rng, -1.5, 1.5) } }
+  if (nextShoot > 1e8 && t > T_SPACE - 4) nextShoot = t + 1;
+  if (t > nextShoot) {
+    nextShoot = t + uni(prnd, 2.2, 4.5);
+    const a = uni(prnd, 18, 62) * PI / 180, g = prnd() < .5 ? -1 : 1, v = uni(prnd, .7, 1.2);
+    streaks.push({x: uni(prnd, -.6, .6), y: uni(prnd, -.75, -.2), vx: g * cos(a) * v, vy: sin(a) * v, life: uni(prnd, .9, 1.4), tail: uni(prnd, .14, .26), col: [.88, .94, 1], age: 0});
+  }
+  if (t > T_SPACE + 1.5 && !comet) { comet = true; streaks.push({x: -.75, y: -.5, vx: .03, vy: .008, life: 70, tail: .22, col: [.7, .86, 1], soft: true, age: 0}) }
+  for (const s of streaks) s.age += dt;
+  streaks = streaks.filter(s => s.age < s.life);
+}
+function put(r, c, ch, R, G, B) { if (r < 0 || c < 0 || r >= ROWS || c >= COLS) return; const i = r * COLS + c; idx[i] = CI[ch]; fg[i * 3] = R; fg[i * 3 + 1] = G; fg[i * 3 + 2] = B }
+const colDe = x => floor((W / 2 + x * U) / CW), filaDe = y => floor((H / 2 + y * U) / CH);
+
+function stars(t, gs, amt, ox, oy) {
+  if (amt <= .003) return; const big = [];
+  for (let i = 0; i < NS; i++) {
+    const d = SD[i], c = colDe(SX[i] * gs / d + ox), r = filaDe(SY[i] * gs / d + oy);
+    if (c < 0 || r < 0 || c >= COLS || r >= ROWS) continue;
+    const al = ss(1, .82, d) * (.8 + .2 * sin(t * SF[i] + SPH[i])) * amt; if (al < .04) continue;
+    const j = r * COLS + c; if (pmc[j] <= .5) continue;
+    const b = SB[i] * al * (1 + .05 / d); if (b <= li[j] * .7) continue;
+    const k = cl01(.35 + .9 * b) * vigc[j];
+    put(r, c, b < .2 ? '.' : b < .42 ? '+' : '*', SCOL[i * 3] * k, SCOL[i * 3 + 1] * k, SCOL[i * 3 + 2] * k);
+    if (b > .55 && big.length < 40) big.push([i, r, c, b]);
+  }
+  for (const [i, r, c, b] of big) {
+    const v = vigc[r * COLS + c], R = SCOL[i * 3] * v, G = SCOL[i * 3 + 1] * v, B = SCOL[i * 3 + 2] * v, ln = floor(2 + 6 * (b - .5));
+    put(r, c, b > .85 ? '@' : '*', R, G, B);
+    for (let k = 1; k <= ln; k++) {
+      const a = (1 - k / (ln + 1)) * b, dv = (k >> 1) + (k > 2 ? 1 : 0), q = min(1, .25 + a);
+      for (const [dr, dc, ch] of [[0, k, '-'], [0, -k, '-'], [dv, 0, '|'], [-dv, 0, '|']]) {
+        if (!dr && !dc) continue; const y = r + dr, x = c + dc; if (y < 0 || x < 0 || y >= ROWS || x >= COLS) continue;
+        const j = y * COLS + x; if (pmc[j] > .5 && li[j] < a * .8) put(y, x, a > .18 ? ch : '.', R * q, G * q, B * q);
+      }
+    }
+  }
+}
+function streak(s) {
+  const hx = s.x + s.vx * s.age, hy = s.y + s.vy * s.age, v = hypot(s.vx, s.vy), dx = s.vx / v, dy = s.vy / v, fade = max(0, sin(PI * min(1, s.age / s.life))) ** .7;
+  if (fade < .02) return;
+  const tc = abs(dy) < .38 * abs(dx) ? '-' : abs(dx) < .38 * abs(dy) ? '|' : dx * dy > 0 ? '\\' : '/', n = max(6, floor(s.tail * U / (CW * .8)));
+  for (let k = 0; k < n; k++) {
+    const f = k / n, c = colDe(hx - dx * s.tail * f), r = filaDe(hy - dy * s.tail * f), b = (1 - f) ** 1.3 * fade;
+    if (b < .08 || r < 0 || c < 0 || r >= ROWS || c >= COLS || pmc[r * COLS + c] < .5) continue;
+    const ch = k === 0 ? (s.soft ? '*' : '@') : s.soft ? (b > .35 ? ':' : '.') : b > .3 ? tc : '.', a = min(1, .3 + b) * vigc[r * COLS + c];
+    put(r, c, ch, s.col[0] * a, s.col[1] * a, s.col[2] * a);
+  }
+}
+function lashes(z, ou) {
+  const cl = 1 - ou ** .8, rad = PI / 180;
+  const pick = a => { const g = ((atan2(-sin(a), cos(a)) / rad) % 180 + 180) % 180; return g < 25 || g >= 155 ? '-' : g < 70 ? '/' : g < 110 ? '|' : '\\' };
+  const draw = (u, v, a0, L, curl, A, B, nm, tip) => {
+    const n = floor(max(2, min(nm * max(1, z / 2), L * z * U / (CW * .85)))), st = L / n;
+    for (let k = 0; k < n; k++) { const q = k / max(1, n - 1), a = a0 + curl * q * q; u += cos(a) * st; v += sin(a) * st;
+      put(filaDe(v * z), colDe(u * z), k === n - 1 && n >= 4 ? tip : pick(a), A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, A[2] + (B[2] - A[2]) * q) }
+  };
+  for (const [s, f] of UP_L) {
+    const [vu] = lids(s, ou), ao = (-90 + 26 * s) * rad, ac = (s >= 0 ? 90 - 20 * s : -270 - 20 * s) * rad;
+    draw(s * WO, vu - .055 * s, ao + (ac - ao) * cl, (.07 + .05 * sqrt(max(0, 1 - s * s))) * f, -22 * s * rad * (1 - cl), [.16, .10, .07], [.30, .19, .13], 14, "'");
+  }
+  for (const [s, f] of LO_L) { const [, vl, c] = lids(s, ou); draw(s * WO, vl - .055 * s, (90 - 20 * s) * rad, .034 * (.5 + .8 * c) * f, 12 * (s > 0 ? 1 : -1) * rad, [.17, .11, .08], [.30, .20, .14], 6, '.') }
+}
+
+/* ---------- un cuadro ---------- */
+function frame(t, dt) {
+  const prog = ease((t - T_Z0) / T_ZD), z = exp(Math.log(ZEND) * prog) * (1 + .05 * ease(t / T_Z0) + .004 * sin(t * .9));
+  const zsp = t < T_SPACE ? z : ZEND * 1.05 * exp(.03 * min(40, t - T_SPACE)), gs = min(6, GS0 * zsp ** 1.25), gh = min(1.15, GS0 * z ** 1.25);
+  const ou = lidOpen(t), [gx, gy] = gaze(t), Rp = RP0 * (.76 + .24 * ease((t - 1.8) / 3.5)) * (1 + .025 * sin(1.9 * t)) * (1 + .3 * prog), Rps = Rp * z;
+  const sa = ease((t - T_Z0 - 1.5) / 4.5), na = ease((t - T_Z0 - 3.5) / 8);
+  world(t, dt, prog);
+  const ox = gx * z, oy = gy * z, hm = ease((t - T_HEART) / T_HEART_D), luz = 1 - .52 * hm + .22 * ease((t - T_MSG - 2.6) / 1.5);
+  const nsz = .30 * gh * (1 + .035 * sin(t * 2.6) * hm * hm), namt = 1.25 * na ** 1.3 * luz, ncy = -.06 * hm;
+  const iz = 1 / z, px = iz * SS ** -1 * CH / U, near = z < 5.5, skinOn = near, fade = cl01(1 - (z - 1.6) / 2.4), crp = .075 + .03 * (1 - ou), enc = ease(t / 1.2);
+  const ambar = ss(.12, .5, ou), lagr = ss(.1, .5, ou);
+  pmc.fill(0);
+  let o = 0;
+  for (let gyi = 0; gyi < GH; gyi++) {
+    const Y = ((gyi + .5) * CH / SS - H / 2) / U, v = Y * iz, cr = (gyi >> 1) * COLS;
+    for (let gxi = 0; gxi < GW; gxi++, o += 3) {
+      const X = ((gxi + .5) * CW / SS - W / 2) / U, u = X * iz, pu = u - gx, pv = v - gy, r = sqrt(pu * pu + pv * pv), RS = sqrt(X * X + Y * Y);
+      let s = 0, vt = v, vu = 0, vl = 0, m = 1;
+      if (near) { s = u / WO; vt = v + .055 * s; [vu, vl] = lids2(s, ou); m = cl01(min(vt - vu, vl - vt) / (1.6 * px) + .5) }
+      let R = 0, G = 0, B = 0;
+      const pm = cl01((Rp - r) / (1.6 * px) + .5); pmc[cr + (gxi >> 1)] += pm * .25;
+      if (m > 0) {
+        const im = near ? cl01((RI - r) / (1.6 * px) + .5) : 1, du = vt - vu, dl = vl - vt;
+        if (im > 0 && pm < 1) {
+          const an = ((atan2(pv, pu) / (2 * PI)) % 1 + 1) % 1, ia = floor(an * NA) % NA, rn = max(0, min(1.3, (r - Rp) / (RI - Rp))), rb = rn * 14, i0 = floor(rb), fr = rb - i0;
+          const fib = .55 * A1[ia] + .45 * (A2[(ia + i0 * 131) % NA] * (1 - fr) + A2[(ia + (i0 + 1) * 131) % NA] * fr);
+          const c0 = .34 + .2 * (A3[ia] - .5) + .035 * (abs((an * 34) % 1 - .5) * 2 - .5), mm = ss(-.1, .22, rn - c0), k = .45 + 1.05 * fib, e = exp(-(((rn - c0) / .07) ** 2)) * (.2 + fib);
+          let q = (1 - .82 * ss(.62, 1, rn)) * (.55 + .45 * ss(0, .07, rn)); if (A4[ia] > .72) q *= 1 - .55 * ss(.65, .18, rn); if (near) q *= .3 + .7 * ss(0, .16, du);
+          R = ((.80 - .38 * mm) * k + .22 * e) * q; G = ((.45 - .25 * mm) * k + .11 * e) * q; B = (.10 - .04 * mm) * k * q;
+        }
+        if (im < 1) {
+          const cw = ss(.4, .95, abs(s)), sh = (.38 + .62 * ss(0, .22, du)) * (.72 + .28 * ss(0, .1, dl)) * (1 - .3 * cw), k = cw * .35;
+          const ve = cl01((bil(TV2, u * 85 + 40, v * 85 + 70) - .925) * 14) * (.25 + .75 * cw) * ss(.12, .32, abs(pu)) * .65;
+          let a = (.8 + .06 * k) * sh, b = (.82 - .32 * k) * sh, c = (.86 - .4 * k) * sh; a += (.62 - a) * ve; b += (.15 - b) * ve; c += (.14 - c) * ve;
+          R = a + (R - a) * im; G = b + (G - b) * im; B = c + (B - c) * im;
+        }
+        if (pm > 0) {
+          if (na > .002) nebula(X - ox, Y - oy - ncy, nsz, hm, t, namt); else N[0] = N[1] = N[2] = 0;
+          const vg = .25 + .75 * ss(0, .3 * Rps, Rps - RS);
+          R += ((.004 + N[0]) * vg - R) * pm; G += ((.005 + N[1]) * vg - G) * pm; B += ((.012 + N[2]) * vg - B) * pm;
+        }
+        if (fade > 0) {
+          const w = (cl01(1 - (hypot(pu - .075, pv + .04) - .03) / (1.4 * px + .004)) + .5 * cl01(1 - (hypot(pu + .045, pv - .05) - .009) / (1.4 * px + .003))) * fade * 1.4;
+          R += w; G += w * .98; B += w * .95;
+        }
+      }
+      if (m < 1) {
+        let a = 0, b = 0, c = 0;
+        if (skinOn) {
+          const up = vt < .5 * (vu + vl), du = max(vu - vt, 0), dl = max(vt - vl, 0), dd = up ? du : dl, tx = bil(TS, u * 120 + 100, v * 120 + 100), g = .9 + .2 * tx;
+          let sh = (.5 + .5 * ss(0, .3, dd)) * (1 + .1 * exp(-(((v + .2) / .09) ** 2)));
+          if (up) sh *= 1 - .42 * exp(-(((du - crp) / .02) ** 2)); else sh *= 1 + .08 * exp(-(((dl - .09) / .04) ** 2));
+          a = .62 * g * sh; b = .40 * g * sh; c = .29 * g * sh;
+          if (up) { const k = ss(crp, crp * .4, du) * .5; a += (.68 * sh - a) * k; b += (.40 * sh - b) * k; c += (.31 * sh - c) * k }
+          const eb = exp(-(((vt + .42 + .1 * s * s) / (.04 + .012 * cl01(1 - abs(s)))) ** 2));
+          if (eb > .01) { const k = min(.92, eb * (.55 + .9 * bil(TW, u * 90, v * 30))); a += (.10 - a) * k; b += (.06 - b) * k; c += (.04 - c) * k }
+          if (up) { const k = cl01(exp(-((du / .01) ** 2)) * (1 - .3 * ou) * .9); a += (.05 - a) * k; b += (.03 - b) * k; c += (.022 - c) * k }
+          else {
+            const k = ss(.014, 0, dl) * .7; a += (.74 - a) * k; b += (.34 - b) * k; c += (.30 - c) * k;
+            const gl = exp(-(((dl - .016) / .006) ** 2)) * (.35 + .65 * bil(TW, u * 60, v * 60)) * .55 * ambar; a += gl; b += gl * .85; c += gl * .75;
+          }
+          if (bil(TW, u * 150 + 7, v * 150 + 3) > .985) { const k = .35 * (.4 + tx) * ss(0, .3, dd); a += k; b += .9 * k; c += .8 * k }
+        } else { a = R; b = G; c = B }
+        R = a + (R - a) * m; G = b + (G - b) * m; B = c + (B - c) * m;
+      }
+      if (near && skinOn) { const k = exp(-(((u + WO * .9) / .045) ** 2 + ((vt - .025) / .032) ** 2)) * lagr * .85; if (k > .004) { R += (.82 - R) * k; G += (.42 - G) * k; B += (.38 - B) * k } }
+      img[o] = R; img[o + 1] = G; img[o + 2] = B;
+    }
+  }
+  bloom();
+  const D = colD.data; let ch = false;
+  for (let r = 0, i = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++, i++) {
+    const X = ((c + .5) * CW - W / 2) / U, Y = ((r + .5) * CH - H / 2) / U, RS = sqrt(X * X + Y * Y), vg = (1 - .3 * ss(.4, 1, RS)) * enc * .25, p = (r * 2 * GW + c * 2) * 3, q = p + GW * 3;
+    vigc[i] = .25 + .75 * ss(0, .3 * Rps, Rps - RS);
+    for (let k = 0; k < 3; k++) {
+      let x = 0; for (const j of [p + k, p + 3 + k, q + k, q + 3 + k]) x += 1 - exp(-2 * max(0, img[j]));
+      fg[i * 3 + k] = x * vg;
+    }
+    const L = cl01(.3 * fg[i * 3] + .6 * fg[i * 3 + 1] + .1 * fg[i * 3 + 2]) ** .72; li[i] = L;
+    let n = max(0, min(NR, (L + (HSC[i] - .5) * .07) * NR)) | 0; if (pmc[i] < .5) n = max(n, 3); idx[i] = n;
+    for (let k = 0; k < 3; k++) fg[i * 3 + k] *= 1.25;
+  }
+  stars(t, gs, sa, ox, oy); for (const s of streaks) streak(s); if (z < 5.5) lashes(z, ou);
+  for (let i = 0, n = COLS * ROWS; i < n; i++) {
+    if (idx[i] !== prev[i]) { prev[i] = idx[i]; mctx.drawImage(atlas, idx[i] * CW, 0, CW, CH, (i % COLS) * CW, floor(i / COLS) * CH, CW, CH) }
+    D[i * 4] = fg[i * 3] * 255; D[i * 4 + 1] = fg[i * 3 + 1] * 255; D[i * 4 + 2] = fg[i * 3 + 2] * 255; D[i * 4 + 3] = 255;
+  }
+  colX.putImageData(colD, 0, 0);
+  const dx = Math.round(($c.width - W) / 2), dy = Math.round(($c.height - H) / 2);
+  ctx.globalCompositeOperation = 'copy'; ctx.drawImage(mask, dx, dy);
+  ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = false; ctx.drawImage(colC, dx, dy, W, H);
+  ctx.globalCompositeOperation = 'source-over';
+}
+const LP = [0, 0];
+function lids2(s, ou) { const a = lids(s, ou); LP[0] = a[0]; LP[1] = a[1]; return LP }
+function bloom() {
+  const add = [];
+  for (const [f, w] of [[2, .4], [4, .3]]) {
+    const bw = Math.ceil(GW / f), bh = Math.ceil(GH / f); let a = new Float32Array(bw * bh * 3), b = new Float32Array(a.length);
+    for (let y = 0, o = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const j = ((y / f | 0) * bw + (x / f | 0)) * 3; for (let k = 0; k < 3; k++, o++) if (img[o] > .45) a[j + k] += (img[o] - .45) / (f * f) }
+    for (let n = 0; n < 2; n++) {
+      for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { const j = (y * bw + x) * 3, l = x ? -3 : 0, r = x < bw - 1 ? 3 : 0, u = y ? -bw * 3 : 0, d = y < bh - 1 ? bw * 3 : 0; for (let k = j; k < j + 3; k++) b[k] = (a[k] * 2 + a[k + l] + a[k + r] + a[k + u] + a[k + d]) / 6 }
+      [a, b] = [b, a];
+    }
+    add.push([f, w, bw, a]);
+  }
+  for (const [f, w, bw, a] of add) for (let y = 0, o = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const j = ((y / f | 0) * bw + (x / f | 0)) * 3; img[o++] += w * a[j]; img[o++] += w * a[j + 1]; img[o++] += w * a[j + 2] }
+}
+
+/* ---------- mensaje ---------- */
+const letras = []; [['mis ojos solo', ''], ['se iluminan así', ''], ['por ti', 'ti']].forEach(([l, k], i) => {
+  if (i) $m.append(document.createElement('br'));
+  for (const x of l) { const s = document.createElement('span'); s.textContent = x; s.className = k; s.setAttribute('aria-hidden', 'true'); $m.append(s); letras.push(s) }
+});
+const cuando = i => T_MSG + i * .075 + (i >= 28 ? .7 : 0);
+function mensaje(t) { letras.forEach((s, i) => s.classList.toggle('on', t >= cuando(i))) }
+
+/* ---------- arranque ---------- */
+let T = 0, last = 0; const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+init(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { init(); if (quieto || window.PRUEBA) frame(T, 0) }, 150) });
+function tick(now) {
+  if (now - last >= 30) { const dt = min(.1, (now - last) / 1000); last = now; T += dt; frame(T, dt); mensaje(T) }
+  requestAnimationFrame(tick);
+}
+if (/[?&]prueba/.test(location.search)) window.PRUEBA = true;
+else if (quieto) { T = 34; frame(T, 0); mensaje(T) }
+else requestAnimationFrame(n => { last = n; requestAnimationFrame(tick) });
+</script>
+</body>
+</html>
